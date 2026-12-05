@@ -1,5 +1,4 @@
 import sys
-from turtle import up
 
 import pygame  # pyright: ignore[reportMissingImports]
 
