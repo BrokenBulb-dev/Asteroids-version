@@ -1,9 +1,11 @@
+import sys
+
 import pygame  # pyright: ignore[reportMissingImports]
 
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
+from logger import log_event, log_state
 from player import Player
 
 
@@ -26,6 +28,11 @@ Screen height: {SCREEN_HEIGHT}''')
     while True:
         log_state()
         updatable.update(dt)
+        for asteroid in asteroids:
+            if asteroid.collides_with(ship):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
