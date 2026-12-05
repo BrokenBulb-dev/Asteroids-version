@@ -17,6 +17,7 @@ def main():
     font = pygame.font.Font('freesansbold.ttf', 32)
     score = 0
     str_score = '0'
+    phase = 1
     score_text = font.render(str_score, True, 'white', 'black')
     score_rect = score_text.get_rect()
     score_rect.center = (SCREEN_WIDTH * 0.01, SCREEN_HEIGHT * 0.03)
@@ -48,10 +49,33 @@ Screen height: {SCREEN_HEIGHT}''')
     while True:
         log_state()
         updatable.update(dt)
+        if score >= 10000 and phase == 1:
+            log_event("next_phase")
+            phase += 1
+            phase_1_asteroid = Asteroid(SCREEN_WIDTH / 2, SCREEN_HEIGHT + (SCREEN_HEIGHT * 0.3), 100.0)
+            phase_1_asteroid.velocity = pygame.Vector2(0, -30)
+            pygame.display.set_caption('Phase 1')
+        if score >= 20000 and phase == 2:
+                log_event("next_phase")
+                phase += 1
+                phase_1_asteroid = Asteroid(SCREEN_WIDTH / 2, SCREEN_HEIGHT + (SCREEN_HEIGHT * 0.3), 150.0)
+                phase_1_asteroid.velocity = pygame.Vector2(0, -20)
+                pygame.display.set_caption('Phase 2')
+        if score >= 30000 and phase == 3:
+                log_event("next_phase")
+                phase += 1
+                phase_1_asteroid = Asteroid(SCREEN_WIDTH / 2, SCREEN_HEIGHT + (SCREEN_HEIGHT * 0.3), 200.0)
+                phase_1_asteroid.velocity = pygame.Vector2(0, -10)
+                pygame.display.set_caption('Phase 3')
+        if score >= 50000 and phase == 4:
+            print("You Win!")
+            print(f"Score: {score}")
+            sys.exit()
         for asteroid in asteroids:
             if asteroid.collides_with(ship):
                 log_event("player_hit")
                 print("Game over!")
+                print(f"Score: {score}")
                 sys.exit()
             for shot in shots:
                 if asteroid.collides_with(shot):
@@ -59,8 +83,10 @@ Screen height: {SCREEN_HEIGHT}''')
                         score += 100
                     elif asteroid.radius <= ASTEROID_MIN_RADIUS * 2:
                         score += 50
-                    elif asteroid.radius >= ASTEROID_MIN_RADIUS * 3:
+                    elif asteroid.radius <= ASTEROID_MIN_RADIUS * 3:
                         score += 25
+                    else:
+                        score += 12
                     log_event("asteroid_shot")
                     shot.kill()
                     asteroid.split()
