@@ -46,6 +46,12 @@ Screen height: {SCREEN_HEIGHT}''')
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.kill()
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
